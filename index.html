@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="SeaTrip — جستجو و رزرو سفر دریایی از بندرهای ایران به دبی، مسقط و دوحه." />
+  <meta name="theme-color" content="#12304f" />
+  <title>SeaTrip | سفری رویایی با کشتی</title>
+  <link rel="icon" href="favicon.png" type="image/png" sizes="192x192" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="preload" as="image" href="images/hero.jpg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
+    <symbol id="i-pin" viewBox="0 0 24 24">
+      <path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/>
+      <circle cx="12" cy="10" r="2.1"/>
+    </symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24">
+      <rect x="4" y="5" width="16" height="15" rx="2"/>
+      <path d="M8 3.5V7M16 3.5V7M4 10h16"/>
+    </symbol>
+    <symbol id="i-users" viewBox="0 0 24 24">
+      <circle cx="9" cy="8.2" r="2.7"/>
+      <path d="M3.8 19c.7-3 2.9-4.5 5.2-4.5s4.5 1.5 5.2 4.5"/>
+      <circle cx="16.8" cy="9" r="2.1"/>
+      <path d="M16 14.7c1.6.3 2.9 1.4 3.6 3.3"/>
+    </symbol>
+    <symbol id="i-search" viewBox="0 0 24 24">
+      <circle cx="11" cy="11" r="6.2"/>
+      <path d="M15.8 15.8 20 20"/>
+    </symbol>
+    <symbol id="i-swap" viewBox="0 0 24 24">
+      <path d="M7 8h11l-3-3"/>
+      <path d="M17 16H6l3 3"/>
+    </symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24">
+      <path d="M5 12h14"/>
+      <path d="M13 6l6 6-6 6"/>
+    </symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24">
+      <path d="M6 9l6 6 6-6"/>
+    </symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="8.5"/>
+      <path d="M3.5 12h17"/>
+      <path d="M12 3.5c2.4 2.6 3.6 5.5 3.6 8.5s-1.2 5.9-3.6 8.5c-2.4-2.6-3.6-5.5-3.6-8.5s1.2-5.9 3.6-8.5z"/>
+    </symbol>
+    <symbol id="i-user" viewBox="0 0 24 24">
+      <circle cx="12" cy="8" r="3.1"/>
+      <path d="M5.2 19.2c1.1-3.1 3.4-4.6 6.8-4.6s5.7 1.5 6.8 4.6"/>
+    </symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24">
+      <rect x="3.5" y="5.5" width="17" height="13" rx="2"/>
+      <path d="M4 7.5 12 13l8-5.5"/>
+    </symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24">
+      <path d="M8 3.8h2.8l1.4 3.2-1.8 1.1a11 11 0 0 0 4.6 4.6l1.1-1.8 3.2 1.4V15a1.8 1.8 0 0 1-2 1.8A14.2 14.2 0 0 1 5.2 6.8 1.8 1.8 0 0 1 7 4.8"/>
+    </symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24">
+      <path d="M4 7h16M4 12h16M4 17h16"/>
+    </symbol>
+    <symbol id="i-close" viewBox="0 0 24 24">
+      <path d="M6 6l12 12M18 6 6 18"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <path d="M5 12.5 9.2 16.7 19 7.2"/>
+    </symbol>
+    <symbol id="i-ship" viewBox="0 0 24 24">
+      <path d="M4 15.5 12 6l8 9.5"/>
+      <path d="M12 6v10"/>
+      <path d="M4.5 18.2c1.6 1.5 4.3 2.4 7.5 2.4s5.9-.9 7.5-2.4"/>
+    </symbol>
+  </svg>
+
+  <a class="skip" href="#search-form" data-i18n="skip">رفتن به جستجو</a>
+
+  <header class="header" id="header">
+    <a class="logo" href="#home">
+      <svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M24 6v26"/>
+        <path d="M24.2 8.4c7 3.1 12 9.2 13.2 16.8H24.2"/>
+        <path d="M23.8 14.5c-5.2 2.3-8.6 6.6-9.6 10.7h9.6"/>
+        <path d="M8.5 34.8c3.4 3.2 8.8 5 15.5 5s12.1-1.8 15.5-5"/>
+      </svg>
+      <span>SeaTrip</span>
+    </a>
+
+    <nav class="nav" id="site-nav" data-i18n-aria="navLabel" aria-label="ناوبری">
+      <a href="#home" data-i18n="navHome">خانه</a>
+      <a href="#routes" data-i18n="navRoutes">مسیرها</a>
+      <a href="#offers" data-i18n="navOffers">پیشنهادهای ویژه</a>
+      <a href="#about" data-i18n="navAbout">درباره ما</a>
+      <a href="#contact" data-i18n="navContact">تماس با ما</a>
+    </nav>
+
+    <div class="tools">
+      <div class="lang">
+        <button type="button" id="lang-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="lang-menu">
+          <svg class="icon"><use href="#i-globe"/></svg>
+          <span id="lang-code">FA</span>
+          <svg class="icon icon-sm"><use href="#i-chevron"/></svg>
+        </button>
+        <div class="popover lang-menu" id="lang-menu" role="listbox" hidden>
+          <button type="button" role="option" data-lang="fa" aria-selected="true">فارسی</button>
+          <button type="button" role="option" data-lang="en" aria-selected="false">English</button>
+        </div>
+      </div>
+      <span class="vdiv" aria-hidden="true"></span>
+      <button type="button" class="icon-btn" id="account-btn" data-i18n-aria="account" aria-label="حساب کاربری">
+        <svg class="icon"><use href="#i-user"/></svg>
+      </button>
+      <button type="button" class="icon-btn nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav" data-i18n-aria="menu" aria-label="منو">
+        <svg class="icon"><use href="#i-menu"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-bg" role="img" data-i18n-aria="heroAlt" aria-label="کشتی کروز در غروب"></div>
+      <div class="hero-copy">
+        <h1>
+          <span data-i18n="hero1">سفری رویایی</span>
+          <span data-i18n="hero2">با کشتی</span>
+        </h1>
+        <span class="gold-line" aria-hidden="true"></span>
+        <p data-i18n="heroSub">دریا را کشف کنید. آرامش را تجربه کنید.</p>
+      </div>
+
+      <form class="search-card" id="search-form" data-trip="round" aria-describedby="form-error">
+        <div class="trip-toggle" role="group" data-i18n-aria="tripType" aria-label="نوع سفر">
+          <button type="button" id="trip-round" aria-pressed="true">
+            <svg class="icon icon-sm"><use href="#i-swap"/></svg>
+            <span data-i18n="round">رفت و برگشت</span>
+          </button>
+          <button type="button" id="trip-one" aria-pressed="false">
+            <svg class="icon icon-sm icon-forward"><use href="#i-arrow"/></svg>
+            <span data-i18n="oneway">یک‌طرفه</span>
+          </button>
+        </div>
+
+        <div class="field field-origin">
+          <label class="field-label" for="from-input">
+            <svg class="icon"><use href="#i-pin"/></svg>
+            <span data-i18n="from">مبدأ</span>
+          </label>
+          <input id="from-input" name="from" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="from-pop" autocomplete="off" data-i18n-placeholder="fromPh" placeholder="مثلاً: بندرعباس" />
+          <div class="popover port-list" id="from-pop" role="listbox" hidden></div>
+        </div>
+
+        <div class="swap">
+          <button type="button" id="swap-btn" data-i18n-aria="swap" aria-label="جابه‌جایی مبدأ و مقصد">
+            <svg class="icon"><use href="#i-swap"/></svg>
+          </button>
+        </div>
+
+        <div class="field field-dest">
+          <label class="field-label" for="to-input">
+            <svg class="icon"><use href="#i-pin"/></svg>
+            <span data-i18n="to">مقصد</span>
+          </label>
+          <input id="to-input" name="to" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="to-pop" autocomplete="off" data-i18n-placeholder="toPh" placeholder="مثلاً: دبی" />
+          <div class="popover port-list" id="to-pop" role="listbox" hidden></div>
+        </div>
+
+        <div class="field field-depart">
+          <span class="field-label" id="depart-label">
+            <svg class="icon"><use href="#i-cal"/></svg>
+            <span data-i18n="date">تاریخ</span>
+          </span>
+          <button type="button" class="value-btn is-empty" id="depart-btn" aria-haspopup="dialog" aria-expanded="false" aria-labelledby="depart-label">
+            <span id="depart-text" data-i18n="datePh">انتخاب تاریخ</span>
+          </button>
+          <div class="popover" id="depart-pop" data-target="depart" hidden></div>
+        </div>
+
+        <div class="field field-return">
+          <span class="field-label" id="return-label">
+            <svg class="icon"><use href="#i-cal"/></svg>
+            <span data-i18n="return">تاریخ برگشت</span>
+          </span>
+          <button type="button" class="value-btn is-empty" id="return-btn" aria-haspopup="dialog" aria-expanded="false" aria-labelledby="return-label">
+            <span id="return-text" data-i18n="datePh">انتخاب تاریخ</span>
+          </button>
+          <div class="popover" id="return-pop" data-target="return" hidden></div>
+        </div>
+
+        <div class="field field-pax">
+          <span class="field-label" id="pax-label">
+            <svg class="icon"><use href="#i-users"/></svg>
+            <span data-i18n="pax">مسافران</span>
+          </span>
+          <button type="button" class="value-btn" id="pax-btn" aria-haspopup="dialog" aria-expanded="false" aria-labelledby="pax-label">
+            <span id="pax-text">۱ مسافر</span>
+            <svg class="icon icon-sm chevron"><use href="#i-chevron"/></svg>
+          </button>
+          <div class="popover pax-pop" id="pax-pop" hidden>
+            <div class="step" data-key="adult">
+              <div>
+                <strong data-i18n="adults">بزرگسال</strong>
+                <small data-i18n="adultsHint">۱۲ سال به بالا</small>
+              </div>
+              <div class="step-ctrl">
+                <button type="button" data-op="dec" aria-label="−">−</button>
+                <span data-count>1</span>
+                <button type="button" data-op="inc" aria-label="+">+</button>
+              </div>
+            </div>
+            <div class="step" data-key="child">
+              <div>
+                <strong data-i18n="children">کودک</strong>
+                <small data-i18n="childrenHint">۲ تا ۱۲ سال</small>
+              </div>
+              <div class="step-ctrl">
+                <button type="button" data-op="dec" aria-label="−">−</button>
+                <span data-count>0</span>
+                <button type="button" data-op="inc" aria-label="+">+</button>
+              </div>
+            </div>
+            <div class="step" data-key="infant">
+              <div>
+                <strong data-i18n="infants">نوزاد</strong>
+                <small data-i18n="infantsHint">زیر ۲ سال</small>
+              </div>
+              <div class="step-ctrl">
+                <button type="button" data-op="dec" aria-label="−">−</button>
+                <span data-count>0</span>
+                <button type="button" data-op="inc" aria-label="+">+</button>
+              </div>
+            </div>
+            <p class="pax-note" data-i18n="paxNote">کودک ۷۰٪ قیمت بزرگسال است و نوزاد هزینه‌ای ندارد.</p>
+          </div>
+        </div>
+
+        <button class="search-submit" type="submit">
+          <svg class="icon"><use href="#i-search"/></svg>
+          <span data-i18n="search">جستجو</span>
+        </button>
+        <p class="form-error" id="form-error" role="alert" tabindex="-1" hidden></p>
+      </form>
+    </section>
+
+    <section class="section" id="results" hidden>
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="results-title" data-i18n="resultsTitle">سفرهای پیدا شده</h2>
+          <p id="results-lead"></p>
+        </div>
+        <div id="results-list"></div>
+      </div>
+    </section>
+
+    <section class="section" id="routes">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 data-i18n="routesTitle">مسیرهای محبوب</h2>
+          <p data-i18n="routesLead">چند مسیر پرتقاضا. با انتخاب هر کارت، مبدأ و مقصد در جستجو پر می‌شود.</p>
+        </div>
+        <div class="card-grid">
+          <button class="route-card" type="button" data-from="بندرعباس" data-to="دبی" data-type="round">
+            <span class="route-photo dubai"></span>
+            <span class="route-body">
+              <span class="route-name" data-i18n="r1name">بندرعباس به دبی</span>
+              <span class="route-meta" data-i18n="r1meta">۴ شب · کشتی سی‌استار</span>
+              <span class="route-price" data-amount="18500000"></span>
+            </span>
+          </button>
+          <button class="route-card" type="button" data-from="کیش" data-to="دبی" data-type="round">
+            <span class="route-photo beach"></span>
+            <span class="route-body">
+              <span class="route-name" data-i18n="r2name">کیش به دبی</span>
+              <span class="route-meta" data-i18n="r2meta">۳ شب · کشتی مروارید</span>
+              <span class="route-price" data-amount="14200000"></span>
+            </span>
+          </button>
+          <button class="route-card" type="button" data-from="بندرعباس" data-to="مسقط" data-type="round">
+            <span class="route-photo ship"></span>
+            <span class="route-body">
+              <span class="route-name" data-i18n="r3name">بندرعباس به مسقط</span>
+              <span class="route-meta" data-i18n="r3meta">۵ شب · کشتی دریاسلام</span>
+              <span class="route-price" data-amount="21400000"></span>
+            </span>
+          </button>
+          <button class="route-card" type="button" data-from="بوشهر" data-to="دوحه" data-type="round">
+            <span class="route-photo beach"></span>
+            <span class="route-body">
+              <span class="route-name" data-i18n="r4name">بوشهر به دوحه</span>
+              <span class="route-meta" data-i18n="r4meta">۴ شب · کشتی سی‌استار</span>
+              <span class="route-price" data-amount="16800000"></span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section band" id="offers">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 data-i18n="offersTitle">پیشنهادهای ویژه</h2>
+          <p data-i18n="offersLead">تخفیف روی همین کابین داخلی، تا وقتی ظرفیت حرکت تمام نشده.</p>
+        </div>
+        <div class="offer-grid">
+          <article class="offer">
+            <div class="route-photo dubai">
+              <span class="badge" data-i18n="off15">۱۵٪ تخفیف</span>
+            </div>
+            <div class="offer-body">
+              <h3 data-i18n="o1name">دبی و دوحه</h3>
+              <p data-i18n="o1meta">۵ شب · حرکت از دبی</p>
+              <div class="offer-prices">
+                <s data-amount="23900000"></s>
+                <strong data-amount="23900000" data-off="15"></strong>
+              </div>
+              <button class="text-btn" type="button" data-from="دبی" data-to="دوحه" data-type="round" data-i18n="viewTrip">انتخاب این مسیر</button>
+            </div>
+          </article>
+          <article class="offer">
+            <div class="route-photo beach">
+              <span class="badge" data-i18n="off10">۱۰٪ تخفیف</span>
+            </div>
+            <div class="offer-body">
+              <h3 data-i18n="o2name">کیش تا مسقط</h3>
+              <p data-i18n="o2meta">۴ شب · کشتی مروارید</p>
+              <div class="offer-prices">
+                <s data-amount="17600000"></s>
+                <strong data-amount="17600000" data-off="10"></strong>
+              </div>
+              <button class="text-btn" type="button" data-from="کیش" data-to="مسقط" data-type="round" data-i18n="viewTrip">انتخاب این مسیر</button>
+            </div>
+          </article>
+          <article class="offer">
+            <div class="route-photo ship">
+              <span class="badge" data-i18n="off20">۲۰٪ تخفیف</span>
+            </div>
+            <div class="offer-body">
+              <h3 data-i18n="o3name">چابهار به مسقط</h3>
+              <p data-i18n="o3meta">۲ شب · یک‌طرفه · کشتی نسیم</p>
+              <div class="offer-prices">
+                <s data-amount="9800000"></s>
+                <strong data-amount="9800000" data-off="20"></strong>
+              </div>
+              <button class="text-btn" type="button" data-from="چابهار" data-to="مسقط" data-type="oneway" data-i18n="viewTrip">انتخاب این مسیر</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="why">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 data-i18n="whyTitle">رزرو، بدون ابهام</h2>
+        </div>
+        <div class="why-grid">
+          <article>
+            <svg class="icon icon-lg"><use href="#i-ship"/></svg>
+            <h3 data-i18n="why1t">کابین مشخص</h3>
+            <p data-i18n="why1d">داخلی، پنجره‌دار یا بالکن را قبل از ثبت انتخاب می‌کنید و قیمت همان لحظه عوض می‌شود.</p>
+          </article>
+          <article>
+            <svg class="icon icon-lg"><use href="#i-cal"/></svg>
+            <h3 data-i18n="why2t">تاریخ واقعی حرکت</h3>
+            <p data-i18n="why2d">جستجو نزدیک‌ترین حرکت بعد از تاریخ شما را نشان می‌دهد، نه یک قیمت مبهم.</p>
+          </article>
+          <article>
+            <svg class="icon icon-lg"><use href="#i-check"/></svg>
+            <h3 data-i18n="why3t">شماره پیگیری فوری</h3>
+            <p data-i18n="why3d">بعد از ثبت، کد رزرو را می‌بینید و در حساب همین مرورگر نگه داشته می‌شود.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section band" id="about">
+      <div class="wrap about-grid">
+        <div>
+          <div class="section-head">
+            <h2 data-i18n="aboutTitle">درباره SeaTrip</h2>
+            <p data-i18n="aboutLead">سفر دریایی از بندرهای جنوب، با برنامه حرکت و قیمت هر نفر.</p>
+          </div>
+          <p class="about-copy" data-i18n="aboutBody">SeaTrip مسیرهای کروز خلیج فارس را یکجا نشان می‌دهد: از بندرعباس، کیش، بوشهر و چابهار به دبی، مسقط و دوحه. نوع سفر، تاریخ، تعداد مسافر و کابین را انتخاب می‌کنید و جمع مبلغ را قبل از ثبت می‌بینید.</p>
+          <ul class="stats">
+            <li><strong data-i18n="stat1">۸</strong><span data-i18n="stat1l">مسیر فعال</span></li>
+            <li><strong data-i18n="stat2">۴</strong><span data-i18n="stat2l">کشتی</span></li>
+            <li><strong data-i18n="stat3">۳</strong><span data-i18n="stat3l">نوع کابین</span></li>
+            <li><strong data-i18n="stat4">۲</strong><span data-i18n="stat4l">زبان</span></li>
+          </ul>
+        </div>
+        <div class="about-photo" role="img" data-i18n-aria="aboutAlt" aria-label="کشتی در غروب"></div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="wrap contact-grid">
+        <div>
+          <div class="section-head">
+            <h2 data-i18n="contactTitle">تماس با ما</h2>
+            <p data-i18n="contactLead">پیام شما در همین مرورگر ذخیره می‌شود.</p>
+          </div>
+          <ul class="contact-list">
+            <li>
+              <svg class="icon"><use href="#i-pin"/></svg>
+              <div>
+                <strong data-i18n="addressLabel">دفتر</strong>
+                <span data-i18n="address">تهران، خیابان ولیعصر، برج دریایی، طبقه ۱۲</span>
+              </div>
+            </li>
+            <li>
+              <svg class="icon"><use href="#i-phone"/></svg>
+              <div>
+                <strong data-i18n="phoneLabel">تلفن</strong>
+                <a href="tel:+982191009100" dir="ltr">۰۲۱ ۹۱۰۰ ۹۱۰۰</a>
+              </div>
+            </li>
+            <li>
+              <svg class="icon"><use href="#i-mail"/></svg>
+              <div>
+                <strong data-i18n="emailLabel">ایمیل</strong>
+                <a href="mailto:hello@seatrip.ir">hello@seatrip.ir</a>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <form class="contact-form" id="contact-form">
+          <div id="contact-fields">
+            <label>
+              <span data-i18n="cName">نام</span>
+              <input name="name" required autocomplete="name" data-i18n-placeholder="cNamePh" placeholder="نام و نام خانوادگی" />
+            </label>
+            <label>
+              <span data-i18n="cPhone">موبایل</span>
+              <input name="phone" required inputmode="tel" autocomplete="tel" data-i18n-placeholder="cPhonePh" placeholder="۰۹۱۲۳۴۵۶۷۸۹" />
+            </label>
+            <label class="full">
+              <span data-i18n="cEmail">ایمیل</span>
+              <input name="email" type="email" autocomplete="email" data-i18n-placeholder="cEmailPh" placeholder="you@email.com" />
+            </label>
+            <label class="full">
+              <span data-i18n="cMsg">پیام</span>
+              <textarea name="message" required rows="4" data-i18n-placeholder="cMsgPh" placeholder="سؤال یا درخواست شما"></textarea>
+            </label>
+            <p class="form-error" id="contact-error" role="alert" tabindex="-1" hidden></p>
+            <button class="search-submit contact-submit" type="submit" data-i18n="cSend">ارسال پیام</button>
+          </div>
+          <div class="form-success" id="contact-success" hidden>
+            <svg class="icon icon-lg"><use href="#i-check"/></svg>
+            <h3 data-i18n="cThanks">پیام شما ثبت شد</h3>
+            <p data-i18n="cThanksBody">متن پیام روی همین دستگاه ماند. از اینجا برای کسی ارسال نشده است.</p>
+            <button type="button" class="text-btn" id="contact-again" data-i18n="cAgain">نوشتن پیام دیگر</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-grid">
+      <div>
+        <a class="logo" href="#home">
+          <svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true">
+            <path d="M24 6v26"/>
+            <path d="M24.2 8.4c7 3.1 12 9.2 13.2 16.8H24.2"/>
+            <path d="M23.8 14.5c-5.2 2.3-8.6 6.6-9.6 10.7h9.6"/>
+            <path d="M8.5 34.8c3.4 3.2 8.8 5 15.5 5s12.1-1.8 15.5-5"/>
+          </svg>
+          <span>SeaTrip</span>
+        </a>
+        <p data-i18n="footerBlurb">جستجوی سفر دریایی در خلیج فارس.</p>
+      </div>
+      <div>
+        <strong data-i18n="footerLinks">دسترسی</strong>
+        <a href="#routes" data-i18n="navRoutes">مسیرها</a>
+        <a href="#offers" data-i18n="navOffers">پیشنهادهای ویژه</a>
+        <a href="#about" data-i18n="navAbout">درباره ما</a>
+        <a href="#contact" data-i18n="navContact">تماس با ما</a>
+      </div>
+      <div>
+        <strong data-i18n="footerContact">ارتباط</strong>
+        <a href="tel:+982191009100" dir="ltr">۰۲۱ ۹۱۰۰ ۹۱۰۰</a>
+        <a href="mailto:hello@seatrip.ir">hello@seatrip.ir</a>
+      </div>
+    </div>
+    <div class="wrap footer-bar">
+      <span data-i18n="rights">© ۲۰۲۶ SeaTrip</span>
+      <span data-i18n="photoCredit">عکس دبی و ساحل از Unsplash.</span>
+    </div>
+  </footer>
+
+  <dialog id="account-dialog">
+    <div class="dialog-card">
+      <div class="dialog-head">
+        <h2 data-i18n="account">حساب کاربری</h2>
+        <button type="button" class="icon-btn close-dialog" data-close aria-label="بستن">
+          <svg class="icon"><use href="#i-close"/></svg>
+        </button>
+      </div>
+      <form id="account-form">
+        <label>
+          <span data-i18n="cName">نام</span>
+          <input name="name" required autocomplete="name" />
+        </label>
+        <label>
+          <span data-i18n="cPhone">موبایل</span>
+          <input name="phone" required inputmode="tel" autocomplete="tel" />
+        </label>
+        <p class="form-error" id="account-error" role="alert" hidden></p>
+        <div class="dialog-actions">
+          <button class="search-submit" type="submit" data-i18n="saveProfile">ذخیره</button>
+          <button class="text-btn" type="button" id="logout-btn" data-i18n="logout" hidden>خروج</button>
+        </div>
+      </form>
+      <div class="booking-list">
+        <h3 data-i18n="myBookings">رزروهای این دستگاه</h3>
+        <div id="booking-list"></div>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="book-dialog">
+    <form class="dialog-card" id="book-form">
+      <div class="dialog-head">
+        <h2 data-i18n="bookTitle">ثبت رزرو</h2>
+        <button type="button" class="icon-btn close-dialog" data-close aria-label="بستن">
+          <svg class="icon"><use href="#i-close"/></svg>
+        </button>
+      </div>
+      <div class="book-summary" id="book-summary"></div>
+      <fieldset class="cabins">
+        <legend data-i18n="cabin">کابین</legend>
+        <label><input type="radio" name="cabin" value="in" checked /> <span data-i18n="cabinIn">داخلی</span></label>
+        <label><input type="radio" name="cabin" value="window" /> <span data-i18n="cabinWindow">پنجره‌دار · ۱٫۲۵ برابر</span></label>
+        <label><input type="radio" name="cabin" value="balcony" /> <span data-i18n="cabinBalcony">بالکن · ۱٫۵۵ برابر</span></label>
+      </fieldset>
+      <label>
+        <span data-i18n="cName">نام مسافر</span>
+        <input name="name" required autocomplete="name" />
+      </label>
+      <label>
+        <span data-i18n="cPhone">موبایل</span>
+        <input name="phone" required inputmode="tel" autocomplete="tel" />
+      </label>
+      <p class="book-total" id="book-total"></p>
+      <p class="form-error" id="book-error" role="alert" hidden></p>
+      <button class="search-submit" type="submit" data-i18n="confirmBook">ثبت رزرو</button>
+    </form>
+    <div class="dialog-card" id="book-success" hidden>
+      <div class="form-success">
+        <svg class="icon icon-lg"><use href="#i-check"/></svg>
+        <h3 data-i18n="booked">رزرو ثبت شد</h3>
+        <p id="book-code" class="book-code"></p>
+        <p data-i18n="bookedNote">این شماره روی همین مرورگر ذخیره شده و پرداختی انجام نشده است.</p>
+        <button type="button" class="search-submit" id="book-done" data-i18n="close">بستن</button>
+      </div>
+    </div>
+  </dialog>
+
+  <p id="live" class="sr" aria-live="polite"></p>
+  <script src="script.js"></script>
+</body>
+</html>
